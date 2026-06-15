@@ -1,0 +1,671 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "API TP5 - Ochoa 6358",
+    "description": "Documentación de la API para el TP Backend-Frontend.",
+    "version": "1.0.0"
+  },
+  "host": "localhost:3000",
+  "basePath": "/",
+  "tags": [
+    {
+      "name": "Socios",
+      "description": "Operaciones relacionadas con los socios."
+    },
+    {
+      "name": "Transacciones",
+      "description": "Operaciones relacionadas con las transacciones."
+    },
+    {
+      "name": "Empleados",
+      "description": "Operaciones relacionadas con los empleados."
+    },
+    {
+      "name": "Publicaciones",
+      "description": "Operaciones relacionadas con las publicaciones."
+    }
+  ],
+  "schemes": [
+    "http",
+    "https"
+  ],
+  "paths": {
+    "/api/socios/": {
+      "get": {
+        "tags": [
+          "Socios"
+        ],
+        "summary": "Obtener todos los socios",
+        "description": "Retorna una lista de todos los socios.",
+        "responses": {
+          "200": {
+            "description": "Lista de socios obtenida con éxito.",
+            "schema": {
+              "$ref": "#/definitions/Socio"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Socios"
+        ],
+        "summary": "Agregar un socio",
+        "description": "Agrega un socio a la lista de socios.",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Datos del socio a agregar.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Socio"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Socio agregado correctamente."
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/api/socios/activos": {
+      "get": {
+        "tags": [
+          "Socios"
+        ],
+        "summary": "Obtener socios activos",
+        "description": "Retorna una lista de socios con activo=true.",
+        "responses": {
+          "200": {
+            "description": "Lista de socios activos obtenida con éxito.",
+            "schema": {
+              "$ref": "#/definitions/Socio"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/socios/{id}": {
+      "get": {
+        "tags": [
+          "Socios"
+        ],
+        "summary": "Obtener un socio por ID",
+        "description": "Retorna un socio según su ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID del socio"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Socio encontrado.",
+            "schema": {
+              "$ref": "#/definitions/Socio"
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Socios"
+        ],
+        "summary": "Modificar un socio",
+        "description": "Modifica los datos de un socio existente.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID del socio"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Datos del socio a modificar.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Socio"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Socio modificado correctamente."
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Socios"
+        ],
+        "summary": "Eliminar un socio",
+        "description": "Elimina un socio según su ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID del socio"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Socio eliminado correctamente."
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/api/transacciones/": {
+      "get": {
+        "tags": [
+          "Transacciones"
+        ],
+        "summary": "Obtener todas las transacciones",
+        "description": "Retorna una lista de todas las transacciones registradas.",
+        "responses": {
+          "200": {
+            "description": "Lista de transacciones obtenida con éxito.",
+            "schema": {
+              "$ref": "#/definitions/Transaccion"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Transacciones"
+        ],
+        "summary": "Agregar una transacción",
+        "description": "Agrega una transacción al log de operaciones.",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Datos de la transacción a agregar.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Transaccion"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Transacción agregada correctamente."
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/api/transacciones/email/{email}": {
+      "get": {
+        "tags": [
+          "Transacciones"
+        ],
+        "summary": "Obtener transacciones por email",
+        "description": "Retorna el histórico de transacciones de un determinado cliente usando su email como clave.",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Email del cliente"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de transacciones del cliente.",
+            "schema": {
+              "$ref": "#/definitions/Transaccion"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/transacciones/{idiomaOrigen}/{idiomaDestino}": {
+      "get": {
+        "tags": [
+          "Transacciones"
+        ],
+        "summary": "Obtener transacciones por idioma origen y destino",
+        "description": "Retorna todas las transacciones que tengan como origen y destino los idiomas recibidos como parámetro. Ej. es-español, fr-frances, en-ingles.",
+        "parameters": [
+          {
+            "name": "idiomaOrigen",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Idioma de origen (ej. es, fr, en)"
+          },
+          {
+            "name": "idiomaDestino",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "Idioma de destino (ej. es, fr, en)"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de transacciones filtrada por idiomas.",
+            "schema": {
+              "$ref": "#/definitions/Transaccion"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/empleados/": {
+      "get": {
+        "tags": [
+          "Empleados"
+        ],
+        "summary": "Obtener todos los empleados",
+        "description": "Retorna una lista de todos los empleados.",
+        "responses": {
+          "200": {
+            "description": "Lista de empleados obtenida con éxito.",
+            "schema": {
+              "$ref": "#/definitions/Empleado"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Empleados"
+        ],
+        "summary": "Agregar un empleado",
+        "description": "Agrega un empleado a la lista de empleados.",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Datos del empleado a agregar.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Empleado"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Empleado agregado correctamente."
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/api/empleados/{id}": {
+      "get": {
+        "tags": [
+          "Empleados"
+        ],
+        "summary": "Obtener un empleado por ID",
+        "description": "Retorna un empleado según su ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID del empleado"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Empleado encontrado.",
+            "schema": {
+              "$ref": "#/definitions/Empleado"
+            }
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/publicaciones/search": {
+      "get": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Buscar publicaciones por título y/o vigente",
+        "description": "Busca publicaciones combinando filtros de título (búsqueda parcial) y vigente (booleano). Se pueden enviar los parámetros como GET (query params) o POST (body).",
+        "parameters": [
+          {
+            "name": "titulo",
+            "description": "Texto parcial del título",
+            "required": false,
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "vigente",
+            "description": "Estado vigente (true/false)",
+            "required": false,
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de publicaciones filtrada.",
+            "schema": {
+              "$ref": "#/definitions/Publicacion"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Buscar publicaciones por título y/o vigente",
+        "description": "Busca publicaciones combinando filtros de título (búsqueda parcial) y vigente (booleano). Se pueden enviar los parámetros como GET (query params) o POST (body).",
+        "parameters": [
+          {
+            "name": "titulo",
+            "description": "Texto parcial del título",
+            "required": false,
+            "in": "query",
+            "type": "string"
+          },
+          {
+            "name": "vigente",
+            "description": "Estado vigente (true/false)",
+            "required": false,
+            "in": "query",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de publicaciones filtrada.",
+            "schema": {
+              "$ref": "#/definitions/Publicacion"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/api/publicaciones/": {
+      "get": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Obtener todas las publicaciones",
+        "description": "Retorna todas las publicaciones incluyendo la información de los empleados asociados.",
+        "responses": {
+          "200": {
+            "description": "Lista de publicaciones obtenida con éxito.",
+            "schema": {
+              "$ref": "#/definitions/Publicacion"
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Agregar una publicación",
+        "description": "Agrega una publicación enviando al Empleado como propiedad.",
+        "consumes": [
+          "application/json"
+        ],
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Datos de la publicación a agregar.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Publicacion"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Publicación agregada correctamente."
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    },
+    "/api/publicaciones/{id}": {
+      "put": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Modificar una publicación",
+        "description": "Modifica los datos de una publicación existente.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID de la publicación"
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "description": "Datos de la publicación a modificar.",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/Publicacion"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Publicación modificada correctamente."
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Publicaciones"
+        ],
+        "summary": "Eliminar una publicación",
+        "description": "Elimina una publicación según su ID.",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID de la publicación"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Publicación eliminada correctamente."
+          },
+          "400": {
+            "description": "Bad Request"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Socio": {
+      "type": "object",
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "example": "Juan"
+        },
+        "apellido": {
+          "type": "string",
+          "example": "Perez"
+        },
+        "foto": {
+          "type": "string",
+          "example": "https://ejemplo.com/foto.jpg"
+        },
+        "dni": {
+          "type": "string",
+          "example": "12345678"
+        },
+        "numeroSocio": {
+          "type": "number",
+          "example": 1001
+        },
+        "activo": {
+          "type": "boolean",
+          "example": true
+        }
+      }
+    },
+    "Transaccion": {
+      "type": "object",
+      "properties": {
+        "idiomaOrigen": {
+          "type": "string",
+          "example": "es"
+        },
+        "textoOrigen": {
+          "type": "string",
+          "example": "Hola mundo"
+        },
+        "idiomaDestino": {
+          "type": "string",
+          "example": "en"
+        },
+        "textoDestino": {
+          "type": "string",
+          "example": "Hello world"
+        },
+        "emailCliente": {
+          "type": "string",
+          "example": "juan@email.com"
+        }
+      }
+    },
+    "Empleado": {
+      "type": "object",
+      "properties": {
+        "apellido": {
+          "type": "string",
+          "example": "Garcia"
+        },
+        "nombre": {
+          "type": "string",
+          "example": "Martin"
+        },
+        "dni": {
+          "type": "string",
+          "example": "30456789"
+        },
+        "email": {
+          "type": "string",
+          "example": "mgarcia@email.com"
+        }
+      }
+    },
+    "Publicacion": {
+      "type": "object",
+      "properties": {
+        "titulo": {
+          "type": "string",
+          "example": "Novedades 2026"
+        },
+        "contenido": {
+          "type": "string",
+          "example": "Contenido de la publicación..."
+        },
+        "imagenAsociada": {
+          "type": "string",
+          "example": "data:image/png;base64,iVBORw0KGgo..."
+        },
+        "fechaPublicacion": {
+          "type": "string",
+          "example": "2026-06-15"
+        },
+        "vigente": {
+          "type": "boolean",
+          "example": true
+        },
+        "empleadoId": {
+          "type": "number",
+          "example": 1
+        }
+      }
+    }
+  }
+}
